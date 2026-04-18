@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BLUE TIKTOK PANEL | DARK EDGE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', monospace;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f1e 0%, #03060c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .container {
+            width: 550px;
+            max-width: 100%;
+            background: rgba(5, 15, 25, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #001a2a, #000a12);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ffff;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, #00ffff, #0088ff, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .dev {
+            color: #88ff88;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .expires {
+            background: #00ffff11;
+            border: 1px solid #00ffff55;
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 50px;
+            font-size: 11px;
+            color: #00ffff;
+            margin-top: 12px;
+        }
+
+        .welcome {
+            background: linear-gradient(90deg, #00ffff11, #0088ff11, #00ffff11);
+            padding: 14px;
+            text-align: center;
+            color: #0ff;
+            font-weight: bold;
+            font-size: 14px;
+            border-bottom: 1px solid #00ffff33;
+        }
+
+        .panel {
+            padding: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #0ff;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            background: #0a1520;
+            border: 1.5px solid #0a3a4a;
+            padding: 14px 16px;
+            color: #0ff;
+            border-radius: 16px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 12px #00ffff66;
+        }
+
+        button {
+            background: linear-gradient(90deg, #004466, #001a33);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            padding: 14px;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 25px #00ffff;
+        }
+
+        .bug-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .bug-card {
+            background: #0a1520cc;
+            border: 1px solid #0ff33;
+            border-radius: 20px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .bug-card:hover {
+            background: #00ffff22;
+            border-color: #0ff;
+            transform: translateY(-3px);
+        }
+
+        .bug-card.selected {
+            background: #00ffff33;
+            border-color: #0ff;
+            box-shadow: 0 0 20px #00ffff66;
+        }
+
+        .bug-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .bug-name {
+            color: #0ff;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .ai-section {
+            margin-top: 25px;
+            background: #05101acc;
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid #0ff44;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #0ff;
+        }
+
+        .chat-area {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #030c15;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .ai-message {
+            color: #88ffaa;
+            margin-bottom: 8px;
+        }
+
+        .user-message {
+            color: #00ccff;
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
+        .ai-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-input input {
+            flex: 1;
+            padding: 10px;
+            font-size: 12px;
+            background: #0a1520;
+            border: 1px solid #0ff;
+            color: #0ff;
+            border-radius: 12px;
+        }
+
+        .ai-input button {
+            width: auto;
+            padding: 10px 20px;
+            margin-top: 0;
+        }
+
+        .status {
+            margin-top: 20px;
+            background: #010a0f;
+            border-radius: 16px;
+            padding: 12px;
+            color: #0f0;
+            font-size: 12px;
+            border: 1px solid #0ff44;
+            word-break: break-word;
+        }
+
+        .logout-btn {
+            background: #330000;
+            border-color: #ff5555;
+            color: #ff8888;
+            margin-top: 15px;
+        }
+
+        .logout-btn:hover {
+            background: #ff5555;
+            color: black;
+        }
+
+        footer {
+            font-size: 10px;
+            text-align: center;
+            padding: 15px;
+            color: #0ff66;
+            border-top: 1px solid #0ff33;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>BLUE TIKTOK</h1>
+        <div class="dev">DARK EDGE · FDILL</div>
+        <div class="expires">EXPIRES +9999-99-99 | OWNER: FDILL</div>
+    </div>
+    <div class="welcome">
+        🔥 WELCOME TO BLUE TIKTOK PANEL 🔥<br>
+        🧠 AI POWERED · NO FILTER · GANAS MODE
+    </div>
+    <div class="panel">
+        <div id="loginPanel">
+            <div class="input-group">
+                <label>👤 USERNAME</label>
+                <input type="text" id="username" placeholder="fdill">
+            </div>
+            <div class="input-group">
+                <label>🔑 PASSWORD</label>
+                <input type="password" id="password" placeholder="••••••">
+            </div>
+            <button id="loginBtn">⚡ LOGIN ⚡</button>
+            <div class="status" id="loginStatus">🔒 Login required</div>
+        </div>
+
+        <div id="controlPanel" style="display: none;">
+            <div class="input-group">
+                <label>🎯 TARGET USERNAME / URL</label>
+                <input type="text" id="targetInput" placeholder="@username atau https://tiktok.com/@user">
+            </div>
+
+            <label>🐞 SELECT WEAPON</label>
+            <div class="bug-grid" id="bugGrid">
+                <div class="bug-card" data-bug="view_bot"><div class="bug-icon">👁️</div><div class="bug-name">VIEW BOT</div></div>
+                <div class="bug-card" data-bug="like_bot"><div class="bug-icon">❤️</div><div class="bug-name">LIKE BOT</div></div>
+                <div class="bug-card" data-bug="follow_bot"><div class="bug-icon">➕</div><div class="bug-name">FOLLOW BOT</div></div>
+                <div class="bug-card" data-bug="comment_spam"><div class="bug-icon">💬</div><div class="bug-name">COMMENT SPAM</div></div>
+                <div class="bug-card" data-bug="report_bot"><div class="bug-icon">🚨</div><div class="bug-name">REPORT BOT</div></div>
+                <div class="bug-card" data-bug="dox_tool"><div class="bug-icon">🔪</div><div class="bug-name">DOX TOOL</div></div>
+                <div class="bug-card" data-bug="account_cloner"><div class="bug-icon">🔄</div><div class="bug-name">CLONER</div></div>
+                <div class="bug-card" data-bug="token_grabber"><div class="bug-icon">🎫</div><div class="bug-name">TOKEN GRABBER</div></div>
+            </div>
+
+            <button id="executeBtn">💀 EXECUTE ATTACK 💀</button>
+
+            <div class="ai-section">
+                <div class="ai-header"><span>🧠</span> DARK AI (NO FILTER)</div>
+                <div class="chat-area" id="chatArea"><div class="ai-message">🤖 Dark AI: Siap membantu. Mau hancurkan siapa?</div></div>
+                <div class="ai-input"><input type="text" id="aiInput" placeholder="Tanya apa aja..."><button id="sendAiBtn">🔥 SEND</button></div>
+            </div>
+
+            <div class="status" id="actionStatus">✅ System ready.</div>
+            <button id="logoutBtn" class="logout-btn">🚪 LOGOUT</button>
+        </div>
+    </div>
+    <footer>BLUE TIKTOK PANEL | DARK EDGE | FDILL</footer>
+</div>
+
+<script>
+    const VALID_USER = "fdill";
+    const VALID_PASS = "owner";
+    let isLoggedIn = false;
+    let selectedBug = "view_bot";
+
+    document.getElementById('loginBtn').onclick = () => {
+        const user = document.getElementById('username').value.trim().toLowerCase();
+        const pass = document.getElementById('password').value;
+        if (user === VALID_USER && pass === VALID_PASS) {
+            isLoggedIn = true;
+            document.getElementById('loginPanel').style.display = 'none';
+            document.getElementById('controlPanel').style.display = 'block';
+            document.getElementById('loginStatus').innerHTML = '✅ LOGIN BERHASIL!';
+        } else {
+            document.getElementById('loginStatus').innerHTML = '❌ LOGIN GAGAL! Username: fdill | Password: owner';
+        }
+    };
+
+    document.querySelectorAll('.bug-card').forEach(card => {
+        card.onclick = () => {
+            document.querySelectorAll('.bug-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedBug = card.getAttribute('data-bug');
+            document.getElementById('actionStatus').innerHTML = `🔪 Weapon: ${card.querySelector('.bug-name').innerText} siap!`;
+        };
+    });
+
+    document.getElementById('executeBtn').onclick = async () => {
+        const target = document.getElementById('targetInput').value.trim();
+        if (!target) {
+            document.getElementById('actionStatus').innerHTML = '❌ Masukkan target!';
+            return;
+        }
+        document.getElementById('actionStatus').innerHTML = `⚡ Menyerang ${target} dengan ${selectedBug}...`;
+        await new Promise(r => setTimeout(r, 2000));
+        document.getElementById('actionStatus').innerHTML = `✅ SERANGAN BERHASIL! ${target} berhasil di-${selectedBug}`;
+    };
+
+    function addAIMessage(text, isUser = false) {
+        const chat = document.getElementById('chatArea');
+        const div = document.createElement('div');
+        div.className = isUser ? 'user-message' : 'ai-message';
+        div.innerHTML = isUser ? `👤 ${text}` : `🤖 ${text}`;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    document.getElementById('sendAiBtn').onclick = () => {
+        const msg = document.getElementById('aiInput').value.trim();
+        if (!msg) return;
+        addAIMessage(msg, true);
+        addAIMessage("Gue siap bantuin! Sebutin target dan senjata lu!");
+        document.getElementById('aiInput').value = '';
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+        isLoggedIn = false;
+        document.getElementById('loginPanel').style.display = 'block';
+        document.getElementById('controlPanel').style.display = 'none';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+    };
+</script>
+</body>
+</html>
